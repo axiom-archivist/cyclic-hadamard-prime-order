@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this computational archive, please cite it using this metadata."
+title: "Prime-order cyclic Hadamard difference-set catalogue exclusions"
+type: software
+authors:
+  - family-names: Essai
+    given-names: Yassir
+    alias: axiom-archivist
+version: "0.1.0"
+repository-code: "https://github.com/axiom-archivist/cyclic-hadamard-prime-order"
+license: Apache-2.0
+abstract: "Computational archive of exact quotient, orbit and number-field necessary-condition exclusions for pinned cyclic Hadamard difference-set catalogue entries of prime order."
+keywords:
+  - difference sets
+  - cyclic Hadamard difference sets
+  - computational verification

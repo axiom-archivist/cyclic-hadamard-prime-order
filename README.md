@@ -1,206 +1,97 @@
-# PalomarTemplate
+# Prime-order cyclic Hadamard difference-set catalogue exclusions
 
-[![CI](https://github.com/PalomarRegistry/PalomarTemplate/actions/workflows/ci.yml/badge.svg)](https://github.com/PalomarRegistry/PalomarTemplate/actions/workflows/ci.yml)
+Yassir Essai ([axiom-archivist](https://github.com/axiom-archivist)) · Phase 1 computational archive · 22 December 2026
 
-A best-practice starting point for a
-[Palomar](https://palomar-registry.org/) submission. Use this as a
-GitHub template, replace the toy theorem and all `TEMPLATE` metadata, and keep
-the separation between the human-auditable statement and the proof.
+This overlay accompanies a table of necessary-condition exclusions for cyclic (4p−1, 2p−1, p−1) difference sets with p prime. The 1,227 rows exactly match the cyclic prime-order Hadamard entries marked Open in a pinned La Jolla Difference Set Repository snapshot through v=749,999. Four Schmidt exclusions already marked No in that snapshot are included separately for cross-checking. This is a reproducible catalogue-relative result, not a proof of the full Song–Golomb conjecture or a claim of novelty for each row.
 
-## Repository map
+## Verification status
 
-- `Challenge.lean` is the small statement surface a reader audits.
-- `Solution.lean` connects the same declaration to the completed proof.
-- `PalomarTemplate/` contains the full proof development.
-- `comparator.json` tells `lake comparator` which declarations must match.
-- `formalization.yaml` records the public result description, provenance,
-  authorship, automation, fidelity, and review information.
-- `LICENSE` contains the Apache License 2.0 terms declared by
-  `project.license`.
-- `docbuild/` is the recommended nested doc-gen4 project.
-- `scripts/verify-comparator.sh` runs the `lake comparator` that ships in
-  this project's own toolchain over the checked-in `comparator.json`,
-  registering the toolchain's bundled independent kernels (NanoDa and con-ron)
-  exactly as Palomar does; the optional `enable_nanoda` field is ignored, and
-  `external_kernels` is not a submitter field.
+- Elementary C tier: 1,205 Gordon-Open rows independently replayed in this archive, and 23 positive controls. All passed GCC 14.2.0 strict compilation and AddressSanitizer/UBSan (leak detector unavailable in sandbox). The previously reported Colab elementary total of 1,550 adds 345 already-No Gordon cases; those additional 345 were not replayed here.
+- Exact Step 3B: 25 rows (21 Gordon-Open, four Schmidt cross-checks) using PARI/GP 2.15.4 exact rational LDL enumeration checked against qfminim. All passed; canonical report and secondary Colab report contain identical row arrays.
+- Exact Step 3C: v=169,291, p=42,323, degree-36 compositum, 7,328 ideal orbit representatives, exact norm-vector set equality with the primary run and zero integer reconstruction hits. Earlier Colab report archived; not replayed in this Phase 1 run.
+- Scope totals: 1,205+21+1=1,227 Gordon-Open rows, and 1,106+7,328=8,434 selected-row SVP lattice representatives. No separate CAS or Lean-kernel verification of SVP is claimed.
 
-The root uses `lakefile.toml`, a supported Lean toolchain (Palomar requires
-`leanprover/lean4:v4.35.0-rc2` or later, which is where `lake comparator`
-appears), and committed Lake manifests. Everything that judges a submission
-comes from `lean-toolchain`; there is no separate verifier pin to keep in step
-with it. GitHub Actions builds the Lean project with `lean-action`, generates
-API documentation with doc-gen4, and independently checks the advertised
-statement with `lake comparator`. Actions are pinned to immutable commits.
+[Technical note](paper/technical_note.md) | [Step 3A audit](audits/step3a_c_audit.md) | [Step 3B audit](audits/step3b_full_execution_audit.md) | [Step 3C audit](audits/step3c_execution_audit.md)
 
-## Start a real project
+Lean 4.35.0 formalization for the elementary tier is in progress for Phase 2. This overlay intentionally contains no Lean files, Lake metadata, comparator or LICENSE; retain the repository template's separate Apache-2.0 LICENSE. AI assistance was used for code auditing and documentation; machine outputs and input provenance are recorded explicitly.
 
-1. Click **Use this template** on GitHub and clone the new repository.
-2. Rename `PalomarTemplate` in the Lake package, module directory, namespace,
-   Comparator declaration, and metadata.
-3. Replace the example library, `Challenge.lean`, and `Solution.lean`.
-   Keep `Challenge.lean` as the small statement-only surface, with one `sorry`
-   for each advertised declaration; put the proofs in `Solution.lean`, where
-   Comparator checks them against those statements. The proof-status counts in
-   `formalization.yaml` exclude the deliberate Challenge `sorry`s.
-4. Replace every `TEMPLATE` value in `formalization.yaml`. Values that might
-   otherwise look like plausible defaults—including repository role,
-   classifications, proof counts, automation method, and review status—are
-   deliberately invalid until you choose them. Replace a placeholder list with
-   an empty list only where its adjacent comment permits that; lists described
-   as required must remain nonempty.
-   Write `project.description` as the concise public registry abstract for the
-   formalization as a whole. It should let a mathematical reader identify the
-   subject and principal result families; it is not an inventory of Comparator
-   declarations, and the README and Challenge documentation can carry the
-   fuller account. `status.main_results` is optional: add it only when a short
-   curated project-level list is useful, not to mirror Comparator declarations.
-   The `sources` list must remain nonempty. Every source relationship must be
-   exactly `formalizes`, `adapts`, `independently-proves`, `background`, or
-   `other`. Choose one result origin: for a result first presented by the
-   formalization, include a descriptive source with `type: original-proof` and
-   `relationship: other`; every additional source must use `background` or
-   `other`. Otherwise, omit `type: original-proof`, and give at least one cited
-   mathematical source a `formalizes`, `adapts`, or `independently-proves`
-   relationship. A new proof of a known published result is source-based and
-   uses `independently-proves`, not `original-proof`.
+## Reproduce
 
-   Every source needs a title and relationship. Its `type`, authors,
-   contributors, identifier, location, licence, and endorsement may be removed
-   when genuinely inapplicable. Use authors only for bibliographic authorship;
-   use contributors with a name and free-form role for credits such as editors
-   and problem proposers. A retained type is a concise free-text description
-   such as `article`, `paper`, `book`, `formalization`, `web post`,
-   `folklore`, or `conversation`. The exact value `original-proof` is
-   reserved for the result-origin declaration above. Set
-   `repository.role` to `substantive-development` and omit
-   `substantive_formalization`, or set it to `thin-wrapper` and provide the
-   underlying `owner/repository` or `https://github.com/owner/repository` URL
-   plus its full 40-character lowercase commit SHA. Remove
-   `related_formalizations` or set it to `[]` when none are known.
-   Keep the repository's Apache-2.0 `LICENSE` file and the matching
-   `project.license: "Apache-2.0"` metadata. This starter template supports
-   only that root licence. If the project deliberately uses another root
-   licence permitted by Palomar policy, use another starting point or own and
-   maintain the project's licence-validation CI contract. Cited sources and
-   dependencies retain their own licences.
-5. Update and commit dependency pins:
+Start in the directory containing this README, in a clean checkout of the overlay. The checksum manifest pins the archived bytes (report hashes from different successful executions may differ due to timing or versions).
 
-   Before fetching and building the dependency closure, budget several GiB of
-   free space. After the root cache fetch and build, a clean local checkout of
-   the template's pinned manifest occupied about 7.7 GiB across about 123,000
-   files under `.lake/` when last measured, on Lean v4.32.0. The documentation
-   build adds doc-gen4 and its dependency closure under the shared
-   `.lake/packages/` plus generated output under `docbuild/.lake/`. The
-   precise footprint changes with the filesystem, cache contents, and any
-   dependency updates. Both `.lake/` directories are generated and must not be
-   committed.
+```sh
+sha256sum -c SHA256SUMS.txt
+gcc -O2 -Wall -Wextra -Werror -o /tmp/verify_elem verifiers/verify_elem.c -lm
+```
 
-   ```text
-   lake update
-   (cd docbuild && MATHLIB_NO_CACHE_ON_UPDATE=1 lake update)
-   ```
+The following Python 3 script constructs and replays exactly the 1,205 elementary commands and 23 controls, checks command identity and expected verdict, and prints the actual C stdout. It never counts BUDGET, SURVIVED, ERR_ or UNRESOLVED as exclusions. The 345 additional already-No cases are not inputs to this procedure.
 
-6. Run the project checks before submitting:
+```python
+import csv, math, collections, subprocess, time
+def prime(n):
+    return n >= 2 and all(n % d for d in range(2, math.isqrt(n)+1))
+def order(a,q):
+    x=1
+    for d in range(1,q):
+        x=x*a%q
+        if x==1: return d
+    raise AssertionError((a,q))
+rows=list(csv.DictReader(open("data/prime_order_gordon_open_exclusions_v5_1227.csv")))
+assert len(rows)==1227 and len({r["v"] for r in rows})==1227
+jobs=[]; expected=[]; counts=collections.Counter()
+for r in rows:
+    v,p=int(r["v"]),int(r["p"]); m,w=r["method"],r["witness"]
+    assert v==4*p-1 and prime(p)
+    if "svp" in m or m=="comp_norm_killed": continue
+    if m=="3coset_orbit":
+        mode,q1,q2,verdict="3",int(w),0,"KILLED_ORBIT"
+    elif m.endswith("_moment_orbit_killed"):
+        mode,q1,q2,verdict="F",int(w),0,"KILLED_MOMENT_ORBIT"
+    elif m=="f6_cyclo_killed":
+        mode,q1,q2,verdict="C",int(w),0,"KILLED_CYCLO"
+    elif m in ("joint_orbit_killed","joint_norm_killed"):
+        q1,q2=map(int,w.split("*")); mode="J"
+        verdict="KILLED_JOINT_ORBIT" if m.startswith("joint_orbit") else "KILLED_JOINT_NORM"
+    else: raise AssertionError(r)
+    assert prime(q1) and v%q1==0
+    if q2: assert prime(q2) and v%q2==0
+    jobs.append((mode,v,p,q1,q2)); expected.append(verdict); counts[verdict]+=1
+assert counts=={"KILLED_ORBIT":1114,"KILLED_MOMENT_ORBIT":52,
+                "KILLED_JOINT_ORBIT":20,"KILLED_JOINT_NORM":13,"KILLED_CYCLO":6}
+assert len(jobs)==1205
+controls=[("C",1023,2,31,0),("3",126291,31573,11,0),
+          ("F",579867,144967,283,0),("F",599571,149893,31,0)]
+for p in range(2,500):
+    q=4*p-1
+    if prime(p) and prime(q):
+        d=order(p,q); f=(q-1)//d
+        if d%2 and f in (2,6):
+            controls.append(("3" if f==2 else "C",q,p,q,0))
+assert len(controls)==23
+for label,group,result in [("rows",jobs,expected),("controls",controls,["SURVIVED"]*23)]:
+    lines=[" ".join(map(str,j)) for j in group]
+    start=time.monotonic()
+    proc=subprocess.run(["/tmp/verify_elem"],input="\n".join(lines)+"\n",
+                        text=True,capture_output=True,timeout=120)
+    print(proc.stdout,end=""); print(proc.stderr,end="")
+    print(label, "exit",proc.returncode,"elapsed",time.monotonic()-start)
+    assert proc.returncode==0 and not proc.stderr
+    records=proc.stdout.splitlines(); assert len(records)==len(lines)
+    assert all(rec==line+" "+status for rec,line,status in zip(records,lines,result))
+print("ALL 1205 ROWS + 23 CONTROLS PASS")
+```
 
-   ```text
-   lake exe cache get
-   lake build
-   (cd docbuild && lake build PalomarTemplate:docs)
-   ruby scripts/validate-formalization.rb
-   ./scripts/verify-comparator.sh
-   ```
+For Step 3B/3C use a fresh Google Colab CPU runtime with Python 3.13 and PARI/GP 2.15.4. Upload the three files from `data/` to `/content/`, and upload both canonical cells to `/content/` (do not modify them). Verify their hashes against the manifest before upload. If the runtime has a different GP version, record that version rather than claiming an exact environment match.
 
-   The metadata command parses the YAML, requires the Apache-2.0 root-licence
-   declaration, and reports the path of every retained template sentinel. CI
-   also detects the checked-in `LICENSE` file independently and runs an
-   explicit `--expect-template` check only in the canonical
-   `PalomarRegistry/PalomarTemplate` repository, proving that the shipped toy
-   metadata still has exactly the intended sentinel surface. Pull requests
-   from contribution forks run in that upstream repository context. Every
-   other repository—including standalone forks and repositories made with
-   **Use this template**—runs the ordinary command and requires every sentinel
-   to be replaced. CI also runs the corresponding build, documentation, cache,
-   and `lake comparator` checks. Run the final command from the repository
-   root. The full check set requires Linux, Git, Ruby, Python 3, and
-   `bwrap` (bubblewrap), which `lake comparator` uses to sandbox the build it
-   judges.
+```python
+# In Colab, with all named files uploaded in /content:
+!gp --version-short
+!python3 -u /content/step3b_colab_cell.py
+!python3 -u /content/step3c_colab_cell.py
+```
 
-   The pinned `lean-action` likewise runs `lake exe cache get` in CI and caches
-   `.lake/`. A successful canonical starter run deliberately includes the
-   statement-surface `sorry` warning and demonstrates the wiring, not submission
-   completeness.
+Install GP first if needed (`!apt-get -qq update && apt-get -qq install -y pari-gp`); Step 3C also requires NumPy. Both cells default to full verification and enforce their own bounds/timeouts and pinned input hashes. The original Step 3C optional backup ZIP step may print that optional legacy files are absent; this does not affect the canonical report creation. Do not mix old checkpoints or report bytes into a new run. The source `verifiers/verify_svp_nf_exact.py` is the **earlier Colab worker for reference**, not a substitute for the corrected canonical Step 3B cell. Use the cell for reproduction. Compare 25 row arrays with the archived reports and the Step 3C canonical vector sets/zero-hit verdict with the archived report, rather than requiring timestamps or timing metadata to match byte-for-byte.
 
-7. Read the current
-   [Palomar submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md),
-   commit the final snapshot, and
-   [open the submission form](https://submit.palomar-registry.org/)
-   with the full 40-character commit SHA.
+## Data and citation
 
-   Submit only if you are a responsible author or maintainer of the substantive
-   formalization, or have approval from one. For a thin wrapper, answer about
-   the underlying formalization rather than the wrapper; the form records that
-   relationship and allows optional evidence.
-
-## Important boundaries
-
-This repository is structurally valid but its toy theorem does **not** meet
-Palomar's editorial floor. A green build or Comparator check establishes only
-that Lean accepts the project and that the recorded solution proves the recorded
-statement using the permitted axioms. It does not establish mathematical
-significance, fidelity to a source, novelty, or peer review.
-
-Keep `Challenge.lean` ordinary and readable. Definitions needed by the statement
-must have precise mathematical meanings and docstrings. Its transitive imports
-must resolve to Lean core, Mathlib, Tau Ceti, or CSLib; a Tau Ceti or CSLib
-import enlarges the trust surface and is prominently flagged. Dependencies used
-only by the proof may be arbitrary pinned Git dependencies.
-The root licence covers this repository snapshot only; cited papers, reused
-formalizations, and dependencies retain their own licences.
-
-Questions are welcome in the
-[Palomar channel on the Lean Zulip](https://leanprover.zulipchat.com/#narrow/channel/621638-Palomar).
-
-## Module system and file sizes
-
-Every regular `.lean` source file in the submitted repository must use Lean's
-module system and contain at most **10,000 physical lines**. This includes
-Challenge, Solution, unused source files, generated certificates, contained
-projects, and local path dependencies. Ordinary comments may precede the
-`module` header; module documentation belongs after it. Blank and comment lines
-count. LF and CRLF each delimit one line; an unterminated final line counts,
-and a final newline does not add an empty line.
-
-Lake configuration files named `lakefile.lean` are exempt from the module
-header requirement, but still have the 10,000-line cap. Files below `.git` or
-`.lake` are excluded; submitted `.lean` symbolic links are rejected so a link
-cannot hide an oversized source file. Separately declared
-substantive source repositories for thin wrappers receive the same checks.
-External pinned Git dependencies are outside this per-file limit; Lean still
-checks their compatibility with the module system. The existing Challenge
-limits of **1,000 lines and 100 KiB** also apply.
-
-Porting requires more than adding `module`: make the declarations needed by
-other modules public, use `public import` where the public interface needs an
-import, and expose definitions whose bodies clients need. See
-[Lean's modules and visibility reference](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#modules-and-visibility).
-Rebuild and rerun Comparator after porting. Split oversized files into smaller
-modules or reduce generated certificates; do not hide them in excluded paths.
-
-The submission form and HTTPS intake check a bounded subset of the submitted
-repository at the exact commit and report incomplete scans explicitly. They do
-not scan separately declared substantive repositories; preparation checks those. The verifier scans the complete
-checkout before builds and confirms headers with Lean's parser before running
-submitted Lake code. Violations identify the file and require a corrected new
-commit. These rules apply to new ordinary submissions and revisions; metadata
-corrections retain their registered source and are not retroactively rejected.
-
-Run `python3 scripts/check-lean-sources.py` before `lake build`. CI repeats this
-non-executing check before installing dependencies or building. The supplied
-modules use public imports and declarations; keep this structure as you add
-files. This local check complements the full Palomar reusable workflow.
-
-## Lean toolchain
-
-This template tracks the latest stable Lean release (no release candidates),
-with Mathlib and doc-gen4 at the matching release tags. Bumps are made by pull
-request, prepared by Kim Morrison's toolchain agent.
+See section 7 of the technical note for independently verified exact upstream snapshot digests and direct source URLs. See `CITATION.cff` for provisional citation metadata. The repository URL is a placeholder until the author publishes it; no DOI is claimed. The overlay has not been pushed or deposited.

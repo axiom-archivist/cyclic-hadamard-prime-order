@@ -1,0 +1,50 @@
+PARI/GP: 2.15.4
+Both input SHA-256 checks passed.
+Preflight + stderr-gate + 5 brute-force LDL unit tests ([4, 3, 8, 0, 4]) + non-PD + cap: OK
+Positive controls (Paley v=43 f=6 + compositum v=126291 3*11): OK
+
+  Running K_31 (f=6, n=5, ALL 2^r)...
+    PASS v=41323 p=10331 [0.03s] -> NORM_KILLED (masks=8, vecs=0, cands=0)
+    PASS v=64387 p=16097 [0.03s] -> NORM_KILLED (masks=8, vecs=0, cands=0)
+    PASS v=74803 p=18701 [0.03s] -> NORM_KILLED (masks=8, vecs=0, cands=0)
+    PASS v=201283 p=50321 [0.03s] -> NORM_KILLED (masks=8, vecs=0, cands=0)
+    PASS v=592627 p=148157 [0.03s] -> NORM_KILLED (masks=8, vecs=0, cands=0)
+  Running K_43 (f=6, n=1, ALL 2^r)...
+    PASS v=35131 p=8783 [0.01s] -> ORBIT_KILLED (masks=8, vecs=8, cands=8)
+  Running K_691 (f=6, n=1, ALL 2^r)...
+    PASS v=686163 p=171541 [0.06s] -> NORM_KILLED (masks=8, vecs=0, cands=0)
+  Running K_73 (f=8, n=7, ALL 2^r)...
+    PASS v=73803 p=18451 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=164907 p=41227 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=194691 p=48673 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=217467 p=54367 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=375147 p=93787 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=390331 p=97583 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=395587 p=98897 [0.08s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+  Running K_89 (f=8, n=2, ALL 2^r)...
+    PASS v=126291 p=31573 [0.03s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+    PASS v=237363 p=59341 [0.03s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+  Running K_281 (f=8, n=1, ALL 2^r)...
+    PASS v=191923 p=47981 [0.03s] -> NORM_KILLED (masks=16, vecs=0, cands=0)
+  Running K_151 (f=10, n=1, ALL 2^r)...
+    PASS v=715891 p=178973 [0.06s] -> NORM_KILLED (masks=32, vecs=0, cands=0)
+  Running K_337 (f=16, n=1, ALL 2^r)...
+    PASS v=607611 p=151903 [1.14s] -> NORM_KILLED (masks=256, vecs=0, cands=0)
+  Running K_881 (f=16, n=1, ALL 2^r)...
+    PASS v=601723 p=150431 [1.58s] -> NORM_KILLED (masks=256, vecs=0, cands=0)
+  Running K_127 (f=18, n=1, orbits)...
+    PASS v=48387 p=12097 [0.29s] -> ORBIT_KILLED (masks=30, vecs=1, cands=1)
+  Running K_331 (f=22, n=2, orbits)...
+    PASS v=421363 p=105341 [3.63s] -> NORM_KILLED (masks=94, vecs=0, cands=0)
+    PASS v=596131 p=149033 [3.63s] -> NORM_KILLED (masks=94, vecs=0, cands=0)
+
+  Running 2 deg-12 compositum rows (ALL 64 ideals each)...
+    PASS v=579867 p=144967 (3*283, deg=12, ALL 64 ideals) [0.35s] -> COMP_NORM_KILLED (vecs=12, int_hits=0)
+    PASS v=599571 p=149893 (3*31, deg=12, ALL 64 ideals) [0.26s] -> COMP_NORM_KILLED (vecs=192, int_hits=0)
+
+=== STEP 3B-EXACT PASSED: 25 / 25 (EXACT RATIONAL LDL == qfminim) in 7.66s ===
+Saved /workspace/scratch/4de52cbfce22/step3b_audit/full_fixture/step3b_exact_report.json | SHA-256=a4e670c3b4d32ebf272230e17e1e4d71266c79bab507d6c7fc13b8d77e5859f9
+Scope: Step 3B-exact only (the 25 non-169291 SVP rows).
+Exit code: 0
+Report SHA-256: a4e670c3b4d32ebf272230e17e1e4d71266c79bab507d6c7fc13b8d77e5859f9
+Download from Colab sidebar: No module named 'google'
